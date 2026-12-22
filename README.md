@@ -41,7 +41,7 @@ The full **Home Repair Service Hub** brief defines a marketplace connecting home
 
 ### Prerequisites
 - Java 21 or newer (compiled with `--release 21`, verified on JDK 25.0.1)
-- Maven 3.9+
+- Maven Wrapper (`./mvnw` / `.\mvnw.cmd`) is included — no global Maven install required
 
 ### Default Database (File-Backed H2)
 By default (`src/main/resources/application.properties`), the app connects to a **file-backed H2 relational database** at:
@@ -60,7 +60,8 @@ Because it is file-backed rather than in-memory, **all created profiles and repa
 `src/main/resources/application-postgres.properties` is preconfigured for PostgreSQL (`org.postgresql:postgresql:42.7.14`). Activate it with:
 
 ```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+.\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=postgres   # Windows PowerShell
+./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres       # macOS / Linux
 ```
 
 Environment variable overrides (with defaults):
@@ -71,11 +72,13 @@ Environment variable overrides (with defaults):
 ### Run the Application & Tests
 
 ```bash
-# Run the application
-mvn spring-boot:run
+# Windows PowerShell
+.\mvnw.cmd spring-boot:run
+.\mvnw.cmd clean test
 
-# Run automated integration and restart persistence tests
-mvn test
+# macOS / Linux
+./mvnw spring-boot:run
+./mvnw clean test
 ```
 
 *(If running on JDK 25 where Mockito warns about inline agent self-attachment, pass `-DargLine=-javaagent:<path-to-mockito-core.jar>` to `mvn test`.)*
